@@ -1,0 +1,19 @@
+column_name,data_type,description,source,transformation_or_derivation,notes_or_concerns
+movieId,int64,Unique movie ID,movies_metadata.csv and ratings.csv,Inner join key after grouping user ratings by movieId,"0 duplicates and 0 missing values across all 3,455 movies"
+tmdbId,int64,Unique TMDB movie ID,movies_metadata.csv and credits_curated.csv,Left join key for credits and keywords,"0 duplicates and 0 missing values across all 3,455 movies"
+title,str,Movie title,movies_metadata.csv,Kept as-is from movies_metadata,Reference identifier only
+release_year,int64,Calendar year the movie was released,movies_metadata.csv,Kept as-is from movies_metadata,Known pre-release
+runtime,float64,Movie duration in minutes,movies_metadata.csv,Filtered to 60-210 mins in sql_abt.sql,Primary explanatory variable; known pre-release
+primary_genre,str,Main genre of the movie,movies_metadata.csv,Missing values filled with 'Unknown',Known pre-release
+director,str,Credited movie director,credits_curated.csv,Joined on tmdbId; missing values filled with 'Missing',Used for standout director rankings
+top_cast,str,Top-billed actors separated by |,credits_curated.csv,Joined on tmdbId; missing values filled with 'Missing',Split/exploded to rank individual actors
+keywords_list,str,Plot keywords separated by |,keywords_curated.csv,Joined on tmdbId; missing values filled with 'Missing',Used to count keywords per movie
+rating_count,int64,Total number of user ratings per movie,ratings.csv (rating),Counted per movieId; kept movies with 5 or more ratings,Filters out movies with too few reviews
+avg_user_rating,float64,Average user rating on a 0.5 to 5.0 scale,ratings.csv (rating),Average rating grouped by movieId,Primary continuous audience rating target
+runtime_tier,str,runtime cap groups (120 mins or under vs. over 120 mins),Derived from runtime,"'120_or_under' if runtime is 120 minutes or lower, else 'over_120'",Tests the 120-minute runtime cap
+high_reception_flag,int64,Binary flag (1/0) for top-rated movies rated 4 or greater,Derived from avg_user_rating,"1 if avg_user_rating 4.0 or greater, else 0",Target for pre-release logistic regression
+genre_runtime_diff,float64,Minutes over or under the movie's primary_genre median runtime,Derived from runtime and primary_genre,runtime minus median runtime for that primary_genre,Measures whether a movie runs long or short for its genre
+keyword_count,int64,Number of curated plot keywords for the movie,Derived from keywords_list,Count of |-separated keywords (0 if Missing),Pre-release story complexity proxy
+release_decade,int64,Decade the movie was released,Derived from release_year,(release_year // 10) * 10,Captures era shifts across older and newer releases
+recurring_director,int64,Binary flag for if a director has 3 or more filtered movies,Derived from director,"1 if director count is 3or more, else 0",Reference track-record flag in final ABT
+recurring_top_cast,int64,Binary flag (1/0) if any top actor appears in 3 or more filtered movies,Derived from top_cast,"1 if any listed actor count 3 or more, else 0",Reference star-power flag in final ABT

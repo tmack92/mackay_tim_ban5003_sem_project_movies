@@ -1,0 +1,50 @@
+AI Prompt Log: Standout Directors Summary
+
+- Model Used: Google Gemini Temp Chat
+- Date: November 29, 2026
+- Source Data:`outputs/standout_directors.csv` (from `notebooks/ban5003project.ipynb`)
+
+---
+
+5-Part Prompt
+
+- Role: You are a movie catalog analyst writing a short summary for a studio content team.
+- Context: We analyzed 3,455 released movies (60–210 minutes runtime, at least 5 user ratings) and ranked directors with at least 5 filtered movies by how much their average rating beat their expected rating.
+- Task: Summarize the top 5 standout directors from the table below in 3–4 bullet points, and add a cautious 2-sentence takeaway on how runtime relates to ratings among these top directors.
+- Constraints:
+  1. Use only the numbers shown in the table below.
+  2. Do not make up box-office numbers, awards, or movie titles not listed in the table.
+  3. Refuse to answer if the table includes directors with fewer than 5 movies.
+- Output Format: A short markdown bullet list followed by a Takeaway section all under 150 words.
+
+### Input Table (`outputs/standout_directors.csv` — Top 5)
+
+| director | movies | avg_runtime | avg_actual_rating | avg_expected_rating | mean_rating_lift | total_reviews |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: |
+| Hayao Miyazaki | 9 | 111.333 | 4.089 | 3.394 | 0.695 | 240 |
+| Wes Anderson | 8 | 98.000 | 3.839 | 3.231 | 0.608 | 288 |
+| Guy Ritchie | 6 | 115.833 | 3.798 | 3.243 | 0.555 | 252 |
+| Ingmar Bergman | 6 | 106.833 | 4.240 | 3.716 | 0.524 | 53 |
+| Jean-Pierre Jeunet | 5 | 114.200 | 3.846 | 3.324 | 0.522 | 251 |
+
+---
+
+Raw LLM Output
+
+* Hayao Miyazaki leads with 9 movies and a 0.695 mean rating lift (4.089 actual vs. 3.394 expected across 240 reviews).
+* Wes Anderson ranks second in lift at 0.608 across 8 movies (3.839 actual vs. 3.231 expected), drawing the most reviews (288).
+* Ingmar Bergman posts the highest actual (4.240) and expected (3.716) ratings across 6 movies, yielding a 0.524 lift from 53 reviews.
+* Guy Ritchie (6 movies, 252 reviews) and Jean-Pierre Jeunet (5 movies, 251 reviews) follow with lifts of 0.555 (3.798 vs. 3.243) and 0.522 (3.846 vs. 3.324).
+
+**Takeaway**
+
+Within this small five-director sample, average runtimes range from 98.000 to 115.833 minutes without a consistent correlation to ratings. Guy Ritchie averages the longest runtime (115.833 minutes) with the lowest actual rating (3.798), while Ingmar Bergman achieves the highest actual rating (4.240) at 106.833 minutes.
+
+---
+
+## 3. Manual Verification & Edits
+
+Double checked the numbers directly against standout_directors.csv, no outside information or claims were added.
+- **Verification:** Checked every number (`9`, `0.695`, `4.089`, `3.394`, `240`, `0.608`, `288`, `4.240`, `53`, `115.833`, `3.798`) directly against `outputs/standout_directors.csv`; no outside movie titles, awards, or box-office claims were added.
+
+
