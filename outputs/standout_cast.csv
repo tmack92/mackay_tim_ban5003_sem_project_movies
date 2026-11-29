@@ -1,0 +1,11 @@
+actor,movies,avg_runtime,avg_actual_rating,avg_expected_rating,mean_rating_lift,total_reviews
+Daniel Radcliffe,8,147.25,3.866,3.393,0.473,463
+Rupert Grint,8,147.25,3.866,3.393,0.473,463
+Frances McDormand,8,108.5,3.858,3.449,0.408,452
+Ian Holm,8,111.5,3.723,3.321,0.402,347
+Patrick Stewart,10,109.2,3.469,3.125,0.344,525
+Joan Allen,8,124.75,3.799,3.491,0.308,212
+Chris Cooper,8,121.25,3.706,3.399,0.306,263
+Jackie Chan,13,102.692,3.486,3.186,0.3,241
+Toni Collette,8,103.5,3.684,3.393,0.292,440
+Julie Delpy,8,98.625,3.608,3.316,0.292,108

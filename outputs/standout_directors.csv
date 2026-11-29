@@ -1,0 +1,11 @@
+director,movies,avg_runtime,avg_actual_rating,avg_expected_rating,mean_rating_lift,total_reviews
+Hayao Miyazaki,9,111.333,4.089,3.394,0.695,240
+Wes Anderson,8,98.0,3.839,3.231,0.608,288
+Guy Ritchie,6,115.833,3.798,3.243,0.555,252
+Ingmar Bergman,6,106.833,4.24,3.716,0.524,53
+Jean-Pierre Jeunet,5,114.2,3.846,3.324,0.522,251
+Zhang Yimou,5,115.2,3.893,3.418,0.476,86
+Quentin Tarantino,9,139.111,3.932,3.482,0.45,851
+Christopher Nolan,8,141.875,3.958,3.508,0.45,638
+David Mamet,5,104.6,3.701,3.318,0.383,60
+Lasse Hallström,6,110.833,3.764,3.389,0.375,210
